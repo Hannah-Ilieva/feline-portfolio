@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170e20">
+<meta name="description" content="Portfolio: the 2D version of the Feline bakery.">
+<title>Feline · 2D</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./site.webmanifest"><meta property="og:type" content="website"><meta property="og:title" content="Feline"><meta property="og:description" content="A portfolio inside a lavender cat bakery."><meta property="og:image" content="./og-feline.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>
+  // Apply the remembered theme before first paint (no flash).
+  try { var t = sessionStorage.getItem('feline-theme'); if (t === 'day' || t === 'night') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="./viewer/tokens.css">
+<link rel="stylesheet" href="./lite.css">
+</head>
+<body class="lite">
+<a class="l-skip" href="#main">Skip to content</a>
+
+<header class="l-header" id="top">
+  <div class="l-header-grid">
+    <a class="l-brand" href="./" aria-label="Feline: open the 3D bakery">Feline<span class="l-brand-dot">.</span><span class="l-brand-tag">2D</span></a>
+    <nav class="l-nav" aria-label="Sections">
+      <div class="l-pillnav">
+        <span class="l-pillnav-thumb" aria-hidden="true"></span>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#credentials" data-nav="credentials">Exams</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#competitions" data-nav="competitions">Competitions</a>
+        <a href="#activities" data-nav="activities" hidden>Activities</a>
+        <a href="#volunteer" data-nav="volunteer" hidden>Volunteer</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+      </div>
+    </nav>
+    <div class="l-controls">
+      <a class="l-pill l-world" href="./" data-enter-3d>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>
+        <span>Open the 3D bakery</span>
+      </a>
+      <button class="l-pill l-theme" type="button" id="theme-toggle" aria-label="Switch to daylight">
+        <span class="l-theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<p class="l-notice" id="notice" role="status" hidden></p>
+
+<main id="main" class="l-page" tabindex="-1">
+  <section id="about" class="l-hero" aria-label="About">
+    <div class="l-hero-text">
+      <p class="l-kicker" id="hero-location"></p>
+      <h1 class="l-h1" id="hero-name"></h1>
+      <div class="l-lede" id="hero-bio"></div>
+      <div class="l-hero-actions" id="hero-actions"></div>
+    </div>
+    <figure class="l-hero-art">
+      <img id="hero-art" src="./previews/Night.jpg" alt="The Feline bakery: a lavender watermill with cats, a clock tower and a canal." width="1440" height="940" fetchpriority="high" decoding="async">
+      <figcaption><a href="./" data-enter-3d>Step inside the bakery <span aria-hidden="true">→</span></a></figcaption>
+    </figure>
+  </section>
+
+  <section id="education" class="l-section" aria-labelledby="education-h" data-reveal>
+    <h2 class="l-h2" id="education-h">Education</h2>
+    <ul class="f-rows" id="education-list"></ul>
+  </section>
+
+  <section id="credentials" class="l-section" aria-labelledby="credentials-h" data-reveal>
+    <h2 class="l-h2" id="credentials-h">Actuarial Exams &amp; Certifications</h2>
+    <ul class="f-rows f-rows--compact" id="credentials-list"></ul>
+  </section>
+
+  <section id="experience" class="l-section" aria-labelledby="experience-h" data-reveal>
+    <h2 class="l-h2" id="experience-h">Experience</h2>
+    <ul class="f-rows" id="experience-list"></ul>
+  </section>
+
+  <section id="projects" class="l-section" aria-labelledby="projects-h" data-reveal>
+    <h2 class="l-h2" id="projects-h">Projects</h2>
+    <div class="f-cards" id="projects-list"></div>
+  </section>
+
+  <section id="competitions" class="l-section" aria-labelledby="competitions-h" data-reveal>
+    <h2 class="l-h2" id="competitions-h">Competitions &amp; Hackathons</h2>
+    <div class="f-cards" id="competitions-list"></div>
+  </section>
+
+  <section id="activities" class="l-section" aria-labelledby="activities-h" data-reveal hidden>
+    <h2 class="l-h2" id="activities-h">Activities</h2>
+    <ul class="f-rows" id="activities-list"></ul>
+  </section>
+
+  <section id="volunteer" class="l-section" aria-labelledby="volunteer-h" data-reveal hidden>
+    <h2 class="l-h2" id="volunteer-h">Volunteer</h2>
+    <ul class="f-rows" id="volunteer-list"></ul>
+  </section>
+
+  <section id="skills" class="l-section" aria-labelledby="skills-h" data-reveal>
+    <h2 class="l-h2" id="skills-h">Skills</h2>
+    <dl class="l-skills" id="skills-list"></dl>
+  </section>
+
+  <footer class="l-footer">
+    <a class="l-pill l-world l-world--footer" href="./" data-enter-3d>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>
+      <span>Visit the 3D bakery</span>
+    </a>
+    <p id="footer-line"></p>
+  </footer>
+</main>
+
+<noscript><p class="l-noscript">This page needs JavaScript to show its content.</p></noscript>
+<script type="module" src="./lite.js"></script>
+</body>
+</html>
