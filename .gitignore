@@ -1,0 +1,18 @@
+# Blender autosaves / backups
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Temporary design previews (not part of the site)
+loader-options.html
+loader-center-options.html
+previews/loader/
