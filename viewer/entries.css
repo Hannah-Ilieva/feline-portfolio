@@ -1,0 +1,162 @@
+/* Portfolio entry styles shared by the 2D page and the 3D panels. Built from viewer/render.js. */
+.f-icon { display: inline-flex; line-height: 0; }
+
+.f-contacts { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.f-contact { position: relative; }
+.f-copied {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  padding: 4px 9px; border-radius: 7px; background: var(--f-glow); color: var(--f-on-glow); font-size: 12px; font-weight: 600;
+  box-shadow: var(--f-shadow); animation: f-pop var(--f-dur-fast) var(--f-ease);
+}
+@keyframes f-pop { from { opacity: 0; transform: translate(-50%, 4px) scale(.92); } }
+
+/* Tech icon: an SVG used as a mask so it takes the text colour in both themes. */
+.f-tech {
+  display: inline-block; flex: none; width: 1.05em; height: 1.05em; background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.f-logo {
+  display: block; width: 40px; height: 40px; overflow: hidden; border-radius: 10px; border: 1px solid var(--f-line);
+  background: #fff; padding: 5px;
+}
+.f-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.f-iconbtn {
+  display: inline-grid; place-items: center; width: var(--f-control); height: var(--f-control);
+  border-radius: 50%; border: 1px solid var(--f-line-strong); color: var(--f-ink);
+  transition: border-color var(--f-dur) var(--f-ease), background-color var(--f-dur) var(--f-ease), box-shadow var(--f-dur) var(--f-ease), transform var(--f-dur-fast) var(--f-ease);
+}
+.f-iconbtn:hover { border-color: var(--f-glow); background: var(--f-glow-soft); box-shadow: var(--f-halo); }
+.f-iconbtn:active { transform: scale(.94); }
+
+.f-rows { list-style: none; margin: 0; padding: 0; }
+.f-row { padding: 24px 0; border-bottom: 1px solid var(--f-line); }
+.f-row:first-child { padding-top: 0; }
+.f-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.f-row-head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.f-row-body { padding-left: 56px; max-width: calc(70ch + 56px); }
+.f-row-title, .f-card-title {
+  margin: 0; font-family: var(--f-font-display); font-weight: 400; font-size: 21px; line-height: 1.3; color: var(--f-ink);
+}
+.f-row-sub { margin: 2px 0 0; font-size: 14px; color: var(--f-ink-dim); }
+.f-row-meta { margin: 4px 0 0; font-size: 13px; letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--f-ink-faint); }
+
+.f-mono {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(145deg, var(--f-surface-2), var(--f-surface)); border: 1px solid var(--f-line);
+  font-family: var(--f-font-display); font-size: 15px; letter-spacing: .02em; color: var(--f-glow);
+}
+
+.f-bullets { margin: 12px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.72; color: var(--f-ink-dim); }
+.f-bullets li { margin: 0 0 6px; }
+.f-bullets li::marker { color: var(--f-glow); }
+.f-more {
+  display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 0; padding: 4px 0; border: 0; background: none;
+  font: inherit; font-size: 13px; color: var(--f-ink-faint); cursor: pointer;
+}
+.f-more:hover { color: var(--f-ink); }
+.f-more .f-icon { transition: transform var(--f-dur) var(--f-ease); }
+.f-more[aria-expanded="true"] .f-icon { transform: rotate(180deg); }
+
+.f-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
+.f-tags li {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: var(--f-radius-pill); border: 1px solid var(--f-line);
+  background: var(--f-glow-soft); font-size: 12.5px; color: var(--f-ink-dim);
+  transition: color var(--f-dur) var(--f-ease), border-color var(--f-dur) var(--f-ease), transform var(--f-dur-fast) var(--f-ease);
+}
+.f-tags li:hover { color: var(--f-ink); border-color: var(--f-line-strong); }
+.f-tags--lg li { gap: 8px; padding: 7px 13px; border-radius: 10px; font-size: 13.5px; color: var(--f-ink-dim); background: var(--f-surface); }
+.f-tags--lg li:hover { transform: translateY(-2px); }
+.f-tags--lg .f-tech { color: var(--f-glow); }
+
+/* Smooth fold for "Show N more" (grid-rows trick: animates to the content's real height). */
+.f-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--f-dur) var(--f-ease), opacity var(--f-dur) var(--f-ease); }
+.f-fold > div { overflow: hidden; min-height: 0; }
+.f-fold.is-open { grid-template-rows: 1fr; opacity: 1; }
+.f-bullets--rest { margin-top: 0; }
+
+.f-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.f-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 13px; border-radius: var(--f-radius-pill);
+  border: 1px solid var(--f-line-strong); color: var(--f-ink); text-decoration: none; font-size: 13px;
+  transition: border-color var(--f-dur) var(--f-ease), background-color var(--f-dur) var(--f-ease);
+}
+.f-chip:hover { border-color: var(--f-glow); background: var(--f-glow-soft); }
+
+.f-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.f-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--f-line); border-radius: var(--f-radius-card); background: var(--f-surface);
+  box-shadow: var(--f-panel-shadow);
+  transition: transform var(--f-dur) var(--f-ease), border-color var(--f-dur) var(--f-ease);
+}
+.f-card:hover { transform: translateY(-4px); border-color: var(--f-line-strong); }
+.f-card-pic { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--f-surface-2); overflow: hidden; }
+button.f-card-pic { cursor: zoom-in; }
+.f-card-hint {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--f-glass); color: var(--f-ink); opacity: 0; transition: opacity var(--f-dur) var(--f-ease);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.f-card-pic:hover .f-card-hint, .f-card-pic:focus-visible .f-card-hint { opacity: 1; }
+.f-card-head { display: flex; align-items: flex-start; gap: 12px; }
+
+/* Border glow that follows the cursor (adapted from koi's card hover). */
+.f-glow {
+  position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: radial-gradient(200px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--f-glow) 75%, transparent), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity var(--f-dur) var(--f-ease);
+}
+.f-card.is-glowing .f-glow { opacity: 1; }
+
+/* Picture viewer */
+.f-viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--f-ink); overflow: hidden; }
+.f-viewer[open] { display: grid; place-items: center; animation: f-viewer-in 380ms var(--f-ease); }
+.f-viewer::backdrop { background: color-mix(in srgb, var(--f-bg) 86%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.f-viewer-fig { display: grid; justify-items: center; gap: 12px; margin: 0; padding: 0 16px; }
+.f-viewer-img { display: block; max-width: min(92vw, 1600px); max-height: calc(100dvh - 128px); border: 1px solid var(--f-line); border-radius: var(--f-radius-card); box-shadow: var(--f-shadow); object-fit: contain; }
+.f-viewer-cap { color: var(--f-ink-dim); font-family: var(--f-font-display); font-size: 15px; letter-spacing: .02em; }
+.f-viewer-close { position: fixed; top: 16px; right: 16px; background: var(--f-glass); }
+@keyframes f-viewer-in { from { opacity: 0; transform: scale(.97); } }
+.f-card-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--f-dur-slow) var(--f-ease); }
+.f-card:hover .f-card-pic img { transform: scale(1.03); }
+.f-card-pic.is-empty { aspect-ratio: 3 / 1; display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, var(--f-glow-soft), transparent 60%), var(--f-surface-2); }
+.f-card-pic.is-empty .f-mono { width: 64px; height: 64px; font-size: 24px; border-radius: 16px; }
+.f-card-text { padding: 20px 22px 22px; }
+.f-card .f-bullets { font-size: 13.5px; line-height: 1.68; }
+
+/* Placeholders are slightly dimmed so it's obvious what still needs filling in. */
+.is-placeholder .f-row-title, .is-placeholder .f-card-title { font-style: italic; }
+
+@media (min-width: 800px) {
+  .f-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+  .f-cards > .f-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  .f-cards > .f-card:first-child .f-card-pic { aspect-ratio: auto; min-height: 100%; }
+  .f-cards > .f-card:first-child .f-card-text { padding: 28px 30px; align-self: center; }
+}
+@media (max-width: 520px) {
+  .f-row-body { padding-left: 0; }
+  .f-row-title { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f-card, .f-card:hover, .f-card-pic img, .f-card:hover .f-card-pic img, .f-tags--lg li:hover { transform: none; transition: none; }
+  .f-fold, .f-viewer[open], .f-copied { transition: none; animation: none; }
+}
+@media (pointer: coarse) {
+  .f-more { min-height: 44px; padding-right: 12px; }
+}
+
+/* Reserved photo spot (e.g. competition photos still to come). */
+.f-card-pic.is-slot { display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--f-ink-dim); font-size: 13px; letter-spacing: .04em;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--f-glow) 7%, transparent) 14px 28px), var(--f-surface-2);
+  outline: 1.5px dashed color-mix(in srgb, var(--f-glow) 45%, transparent); outline-offset: -12px; }
+.f-card-pic.is-slot svg { color: var(--f-glow); }
+
+/* Exams & certifications: short rows, two columns when there is room. */
+.f-rows--compact .f-row { padding: 16px 0; }
+.f-rows--compact .f-row-title { font-size: 19px; }
+@media (min-width: 800px) {
+  .l-section .f-rows--compact { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+}
