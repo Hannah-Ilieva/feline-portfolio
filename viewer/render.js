@@ -164,22 +164,50 @@ export function glow(card) {
   return card;
 }
 
-/* ── Picture viewer (one shared <dialog>) ───────────────────────────────── */
-let viewer;
-function openViewer(src, alt, returnFocus) {
+/* ── Picture viewer (one shared <dialog>; a gallery when given several pictures) ── */
+let viewer, gallery = [], at = 0;
+function showAt(i, dir = 0) {
+  at = (i + gallery.length) % gallery.length;
+  const { src, alt } = gallery[at];
+  const [img, cap] = viewer.querySelector('figure').children;
+  img.src = src; img.alt = alt;
+  cap.textContent = gallery.length > 1 ? `${at + 1} / ${gallery.length}  ·  ${alt}` : alt;
+  viewer.setAttribute('aria-label', alt);
+  if (dir && !still.matches) img.animate([{ opacity: 0, transform: `translateX(${dir * 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,.61,.36,1)' });
+  if (gallery.length > 1) new Image().src = gallery[(at + 1) % gallery.length].src;   // preload the next one
+}
+function openViewer(items, index, returnFocus) {
   if (!viewer) {
     const img = el('img', { class: 'f-viewer-img', alt: '' });
-    const cap = el('figcaption', { class: 'f-viewer-cap' });
+    const cap = el('figcaption', { class: 'f-viewer-cap', 'aria-live': 'polite' });
     const close = el('button', { type: 'button', class: 'f-iconbtn f-viewer-close', 'aria-label': 'Close picture', title: 'Close' }, icon('close', 16));
-    viewer = el('dialog', { class: 'f-viewer' }, el('figure', { class: 'f-viewer-fig' }, img, cap), close);
+    const prev = el('button', { type: 'button', class: 'f-iconbtn f-viewer-nav f-viewer-prev', 'aria-label': 'Previous picture', title: 'Previous' }, icon('chevron', 18));
+    const next = el('button', { type: 'button', class: 'f-iconbtn f-viewer-nav f-viewer-next', 'aria-label': 'Next picture', title: 'Next' }, icon('chevron', 18));
+    const fig = el('figure', { class: 'f-viewer-fig' }, img, cap);
+    viewer = el('dialog', { class: 'f-viewer' }, fig, prev, next, close);
     viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
     close.addEventListener('click', () => viewer.close());
+    prev.addEventListener('click', () => showAt(at - 1, -1));
+    next.addEventListener('click', () => showAt(at + 1, 1));
+    viewer.addEventListener('keydown', (e) => {
+      if (gallery.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(at - 1, -1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showAt(at + 1, 1); }
+    });
+    // Swipe left/right on touch screens.
+    let x0 = null;
+    fig.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    fig.addEventListener('pointerup', (e) => {
+      if (x0 === null || gallery.length < 2) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) showAt(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
     viewer.addEventListener('close', () => viewer._return?.focus({ preventScroll: true }));
     document.body.append(viewer);
   }
-  const [img, cap] = viewer.querySelector('figure').children;
-  img.src = src; img.alt = alt; cap.textContent = alt;
-  viewer.setAttribute('aria-label', alt);
+  gallery = items;
+  viewer.classList.toggle('is-gallery', items.length > 1);
+  showAt(index);
   viewer._return = returnFocus;
   viewer.showModal();
 }
@@ -206,7 +234,19 @@ export function row(entry, { headingLevel = 'h3', org = 'title' } = {}) {
 export function projectCard(p, { night = true, headingLevel = 'h3', zoom = true } = {}) {
   const src = night && p.imageNight ? p.imageNight : p.image;
   let picture;
-  if (src) {
+  if (p.images?.length) {
+    // Photo set: the first is the cover; selecting it opens the gallery.
+    const photos = p.images.map(i => ({ src: i.src, alt: i.alt || p.title }));
+    const [first] = p.images;
+    const img = el('img', { src: first.src, alt: photos[0].alt, loading: 'lazy', decoding: 'async', width: 960, height: 600 });
+    if (first.position) img.style.objectPosition = first.position;
+    const count = photos.length > 1 && el('span', { class: 'f-card-count', 'aria-hidden': 'true' }, icon('camera', 14), el('span', { text: `${photos.length} photos` }));
+    picture = zoom
+      ? el('button', { type: 'button', class: 'f-card-pic', 'aria-label': `Open photos: ${p.title} (${photos.length})`, 'aria-haspopup': 'dialog' }, img, count,
+          el('span', { class: 'f-card-hint', 'aria-hidden': 'true' }, icon('expand', 14)))
+      : el('div', { class: 'f-card-pic' }, img, count);
+    if (zoom) picture.addEventListener('click', () => openViewer(photos, 0, picture));
+  } else if (src) {
     const img = el('img', { src, alt: p.title, loading: 'lazy', decoding: 'async', width: 960, height: 600, 'data-day': p.image || '', 'data-night': p.imageNight || '' });
     if (p.imageFit) img.style.objectFit = p.imageFit;
     if (p.imagePosition) img.style.objectPosition = p.imagePosition;
@@ -215,7 +255,7 @@ export function projectCard(p, { night = true, headingLevel = 'h3', zoom = true 
           el('span', { class: 'f-card-hint', 'aria-hidden': 'true' }, icon('expand', 14)))
       : el('div', { class: 'f-card-pic' }, img);
     if (p.imageBg) picture.style.background = p.imageBg;
-    if (zoom) picture.addEventListener('click', () => openViewer(img.currentSrc || img.src, p.title, picture));
+    if (zoom) picture.addEventListener('click', () => openViewer([{ src: img.currentSrc || img.src, alt: p.title }], 0, picture));
   } else if (p.imageSlot) {
     // Reserved spot for a photo that will be added later.
     picture = el('div', { class: 'f-card-pic is-slot', 'aria-hidden': 'true' }, icon('camera', 26), el('span', { text: p.imageSlot }));

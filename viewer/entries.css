@@ -120,6 +120,26 @@ button.f-card-pic { cursor: zoom-in; }
 .f-viewer-cap { color: var(--f-ink-dim); font-family: var(--f-font-display); font-size: 15px; letter-spacing: .02em; }
 .f-viewer-close { position: fixed; top: 16px; right: 16px; background: var(--f-glass); }
 @keyframes f-viewer-in { from { opacity: 0; transform: scale(.97); } }
+/* Gallery arrows: beside the picture on wide screens, under it on phones. */
+.f-viewer-nav { display: none; position: fixed; top: 50%; width: 46px; height: 46px; translate: 0 -50%; background: var(--f-glass); }
+.f-viewer.is-gallery .f-viewer-nav { display: grid; }
+.f-viewer-prev { left: max(16px, env(safe-area-inset-left)); }
+.f-viewer-next { right: max(16px, env(safe-area-inset-right)); }
+.f-viewer-prev svg { rotate: 90deg; }
+.f-viewer-next svg { rotate: -90deg; }
+.f-viewer.is-gallery .f-viewer-img { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 700px) {
+  .f-viewer.is-gallery .f-viewer-fig { padding-bottom: 64px; }
+  .f-viewer-nav { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); translate: none; }
+  .f-viewer-prev { left: calc(50% - 56px); }
+  .f-viewer-next { right: calc(50% - 56px); }
+}
+/* "4 photos" badge on a card whose picture opens a gallery. */
+.f-card-count {
+  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px;
+  border-radius: var(--f-radius-pill); background: var(--f-glass); color: var(--f-ink); font-size: 12px; font-weight: 550; letter-spacing: .02em;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none;
+}
 .f-card-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--f-dur-slow) var(--f-ease); }
 .f-card:hover .f-card-pic img { transform: scale(1.03); }
 .f-card-pic.is-empty { aspect-ratio: 3 / 1; display: grid; place-items: center; background: radial-gradient(120% 90% at 30% 20%, var(--f-glow-soft), transparent 60%), var(--f-surface-2); }

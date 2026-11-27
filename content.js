@@ -212,13 +212,20 @@ export const projects = [
 ];
 
 // Competitions & hackathons: shown as cards. imageSlot reserves a photo spot;
-// replace it with  image: './previews/competitions/name.jpg'  once you have the photo.
+// replace it with  image: './previews/competitions/name.jpg'  once you have the photo,
+// or with  images: [{ src, alt }, …]  for a gallery (see the FIAM entry).
 export const competitions = [
   {
     title: 'McGill-FIAM Asset Management Hackathon',
     subtitle: 'International Finalist · Team QUARCC Purple',
     dates: 'Sep 2026 – Nov 2026',
-    imageSlot: 'Photo coming soon',
+    // Several photos: the first is the card picture; selecting it opens a gallery.
+    images: [
+      { src: './previews/competitions/fiam-presenting.jpg', alt: 'Presenting with a microphone at the McGill-FIAM hackathon finals', position: '50% 30%' },
+      { src: './previews/competitions/fiam-pitch.jpg', alt: 'Team QUARCC Purple pitching “A Market-Neutral Fund Built for AI Crowding” to the judges' },
+      { src: './previews/competitions/fiam-downtown.jpg', alt: 'Team QUARCC Purple walking through downtown Montreal on finals day' },
+      { src: './previews/competitions/fiam-audience.jpg', alt: 'Finalists and guests in the audience at the McGill-FIAM Asset Management Hackathon' },
+    ],
     bullets: [
       'Selected as 1 of 10 finalists against teams from Canada, the US, and Europe, pitching a $1B market-neutral fund to 12 judges including senior investors from BlackRock and Fidelity.',
       'Optimized 300 stocks via E-LASSO, LightGBM, and cvxpy for a 4.21 Sortino, 0.52% Ulcer Index, and 0.01 beta.',
