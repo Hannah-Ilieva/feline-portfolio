@@ -111,6 +111,17 @@ function head({ path, title, description }) {
   const m = (attr, key, value) => `<meta ${attr}="${key}" content="${escAttr(value)}">`;
   return [
     `<title>${esc(title)}</title>`,
+    // Icons (made by tools/build-images.mjs). ICO first for old browsers and crawlers,
+    // SVG for modern tabs, 96px PNG for Google's search-result favicon.
+    '<link rel="icon" href="./favicon.ico" sizes="48x48">',
+    '<link rel="icon" href="./favicon.svg" type="image/svg+xml">',
+    '<link rel="icon" href="./favicon-96.png" sizes="96x96" type="image/png">',
+    '<link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">',
+    '<link rel="apple-touch-icon" href="./apple-touch-icon.png">',
+    '<link rel="mask-icon" href="./safari-pinned-tab.svg" color="#b25aa0">',
+    '<link rel="manifest" href="./site.webmanifest">',
+    m('name', 'application-name', 'Feline'),
+    m('name', 'apple-mobile-web-app-title', 'Feline'),
     m('name', 'description', description),
     m('name', 'author', profile.name),
     m('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1'),
@@ -129,6 +140,13 @@ function head({ path, title, description }) {
     m('property', 'og:image:width', '1200'),
     m('property', 'og:image:height', '630'),
     m('property', 'og:image:alt', site.imageAlt),
+    ...(site.imageSquare ? [
+      m('property', 'og:image', abs(site.imageSquare)),
+      m('property', 'og:image:type', 'image/jpeg'),
+      m('property', 'og:image:width', '800'),
+      m('property', 'og:image:height', '800'),
+      m('property', 'og:image:alt', site.imageAlt),
+    ] : []),
     m('property', 'profile:first_name', profile.name.split(' ')[0]),
     m('property', 'profile:last_name', profile.name.split(' ').slice(1).join(' ')),
     m('name', 'twitter:card', 'summary_large_image'),

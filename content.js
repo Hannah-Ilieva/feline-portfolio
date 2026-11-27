@@ -37,9 +37,11 @@ export const site = {
   // Same, for the 2D page.
   liteTitle: 'Yohannah Ilieva · Experience, Projects & Résumé',
   liteDescription: 'Résumé of Yohannah Ilieva, Concordia Mathematical & Computational Finance student: actuarial internships, quant projects, competitions and skills.',
-  // Link-preview image (1200×630) and its description for screen readers.
-  image: 'og-feline.jpg',
-  imageAlt: 'Feline: a lavender watermill cat bakery, the 3D portfolio of Yohannah Ilieva.',
+  // Link-preview images and their description for screen readers.
+  // Both are drawn by  node tools/build-images.mjs  from your name, tagline and the bakery art.
+  image: 'og-card.jpg',          // 1200×630: LinkedIn, X, Facebook, Slack, Discord, iMessage
+  imageSquare: 'og-square.jpg',  // 800×800: offered second, for apps that show a square thumbnail
+  imageAlt: 'Yohannah Ilieva, Mathematical & Computational Finance, Concordia University: portfolio card with the Feline lavender cat bakery.',
   // Paste the codes from Google Search Console / Bing Webmaster Tools ("HTML tag" method).
   googleVerification: '',
   bingVerification: '',

@@ -1,14 +1,25 @@
 {
-  "name": "Feline",
+  "id": "./",
+  "name": "Yohannah Ilieva · Feline",
   "short_name": "Feline",
-  "description": "A portfolio inside a lavender cat bakery.",
+  "description": "Portfolio of Yohannah Ilieva, Mathematical & Computational Finance student at Concordia, inside a 3D lavender cat bakery.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#170e20",
   "theme_color": "#170e20",
+  "categories": ["education", "finance"],
   "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "og-card.jpg", "sizes": "1200x630", "type": "image/jpeg", "form_factor": "wide", "label": "Yohannah Ilieva's portfolio in the Feline bakery" },
+    { "src": "previews/Portrait.jpg", "sizes": "390x844", "type": "image/jpeg", "form_factor": "narrow", "label": "The Feline bakery on a phone" }
   ]
 }

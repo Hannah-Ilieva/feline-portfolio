@@ -12,6 +12,8 @@ To package the files currently in this folder, run `python3 share.py` (Windows: 
 
 Edit `content.js`, then run `node tools/build-site.mjs` (Node 22 or newer). The script writes the search-engine copy of both pages: titles, descriptions, link-preview tags, structured data, the full 2D page content as static HTML, `sitemap.xml` and `robots.txt`. The pages still render live in the browser, so visitors see no difference. Search engines and link previews (LinkedIn, Slack, iMessage) see the same text. The public address lives in `site.url` in `content.js`.
 
+If you change your name, tagline, location, `site.url` or `favicon.svg`, first run `node tools/build-images.mjs`. It uses your installed Chrome or Edge to redraw the favicons, app icons and the two link-preview cards (`og-card.jpg`, `og-square.jpg`). Then run `node tools/build-site.mjs`.
+
 ## Explore the scene
 
 On macOS, double-click `Open Feline.command` inside the unzipped folder. Alternatively, from inside the folder, run `python3 preview.py` on macOS or Linux, or `py preview.py` on Windows. The launcher opens the viewer in your browser and prints its local address. Keep the terminal open while viewing. Press Control-C there to stop. Python 3 and a WebGL 2 browser are the only requirements for this preview. All scene assets and viewer libraries are included.
