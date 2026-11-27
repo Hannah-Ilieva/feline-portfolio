@@ -22,6 +22,29 @@ export const profile = {
   photo: '',          // optional photo of you, e.g. './me.jpg' (square works best). Empty = show the bakery.
   credit: false,      // footer line crediting Nicholas's koi portfolio for the layout. Set true to show.
 };
+// How the site appears in Google, Bing, LinkedIn, iMessage, Slack…
+// After editing anything in this file, run  node tools/build-site.mjs  so the
+// search-engine copy of the pages (and their link previews) stays in sync.
+export const site = {
+  // The public address, ending in /. Change this one line if you move to a custom domain.
+  url: 'https://hannah-ilieva.github.io/feline-portfolio/',
+  // Other names people might search for you by (used only in structured data).
+  alternateNames: ['Hannah Ilieva'],
+  // Browser tab + search result headline for the 3D home page (aim for ≤ 60 characters).
+  title: 'Yohannah Ilieva · Quant & Actuarial Finance Portfolio',
+  // Search result snippet (aim for ≤ 160 characters).
+  description: 'Yohannah Ilieva: Mathematical & Computational Finance student at Concordia in Montreal. Quant and actuarial projects in Python and C++.',
+  // Same, for the 2D page.
+  liteTitle: 'Yohannah Ilieva · Experience, Projects & Résumé',
+  liteDescription: 'Résumé of Yohannah Ilieva, Concordia Mathematical & Computational Finance student: actuarial internships, quant projects, competitions and skills.',
+  // Link-preview image (1200×630) and its description for screen readers.
+  image: 'og-feline.jpg',
+  imageAlt: 'Feline: a lavender watermill cat bakery, the 3D portfolio of Yohannah Ilieva.',
+  // Paste the codes from Google Search Console / Bing Webmaster Tools ("HTML tag" method).
+  googleVerification: '',
+  bingVerification: '',
+};
+
 // Any entry can also take  logo: './logos/name.png'  (falls back to the purple monogram).
 // Tech names in tags/skills get an icon automatically when known (see TECH in viewer/render.js).
 

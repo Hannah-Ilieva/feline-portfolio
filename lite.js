@@ -1,5 +1,6 @@
-import { profile, education, credentials, experience, projects, competitions, activities, volunteer, skills } from './content.js';
-import { el, icon, contactLinks, row, projectCard, techIcon, storedTheme, saveTheme } from './viewer/render.js';
+import { profile } from './content.js';
+import { el, icon, storedTheme, saveTheme } from './viewer/render.js';
+import { liteContent, optionalSections } from './viewer/lite-content.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -7,34 +8,13 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const isNight = () => root.dataset.theme !== 'day';
 
 /* ── Content ─────────────────────────────────────────────────────────────── */
-document.title = `${profile.name.replace(/[\[\]]/g, '')} · Feline`;
-$('hero-location').append(icon('pin', 14), el('span', { text: profile.location }));
-$('hero-name').textContent = profile.name;
-profile.bio.forEach((p, i) => $('hero-bio').append(el('p', { text: p, class: i === profile.bio.length - 1 ? 'is-strong' : null })));
-
-const actions = $('hero-actions');
-actions.append(contactLinks(profile));
-if (profile.cv) actions.append(el('a', { class: 'l-pill l-cv', href: profile.cv, target: '_blank', rel: 'noopener' }, icon('download', 16), el('span', { text: 'CV' })));
-actions.append(el('a', { class: 'l-pill l-world l-world--hero', href: './', 'data-enter-3d': true, 'aria-label': 'Open the 3D bakery' }, icon('cube', 16), el('span', { text: '3D' })));
-
-education.forEach(e => $('education-list').append(row(e)));
-credentials.forEach(e => $('credentials-list').append(row(e, { org: 'subtitle' })));
-experience.forEach(e => $('experience-list').append(row(e, { org: 'subtitle' })));
-projects.forEach(p => $('projects-list').append(projectCard(p, { night: isNight() })));
-competitions.forEach(p => $('competitions-list').append(projectCard(p, { night: isNight() })));
-if (activities.length) {
-  activities.forEach(e => $('activities-list').append(row(e, { org: 'subtitle' })));
-  $('activities').hidden = false;
-  document.querySelector('[data-nav="activities"]').hidden = false;
+// lite.html already holds a static copy written by tools/build-site.mjs (for search
+// engines and link previews). Rebuild it live so the buttons and folds work.
+for (const [id, nodes] of Object.entries(liteContent({ night: isNight() }))) $(id).replaceChildren(...nodes);
+for (const [id, show] of Object.entries(optionalSections)) {
+  $(id).hidden = !show;
+  document.querySelector(`[data-nav="${id}"]`).hidden = !show;
 }
-if (volunteer.length) {
-  volunteer.forEach(e => $('volunteer-list').append(row(e, { org: 'subtitle' })));
-  $('volunteer').hidden = false;
-  document.querySelector('[data-nav="volunteer"]').hidden = false;
-}
-skills.forEach(({ group, items }) => $('skills-list').append(
-  el('div', {}, el('dt', { text: group }), el('dd', {}, el('ul', { class: 'f-tags f-tags--lg' }, items.map(s => el('li', {}, techIcon(s), el('span', { text: s }))))))
-));
 ['education-list', 'credentials-list', 'experience-list', 'projects-list', 'competitions-list', 'activities-list', 'volunteer-list', 'skills-list'].forEach(id => $(id).classList.add('l-stagger'));
 
 // Optional photo of you: shown as a framed portrait in place of the bakery picture.
@@ -44,7 +24,6 @@ if (profile.photo) {
   art.closest('figure').classList.add('is-photo');
 }
 
-$('footer-line').textContent = `© ${new Date().getFullYear()} ${profile.name}`;
 if (profile.credit !== false) {
   $('footer-line').after(el('p', { class: 'l-footer-credit' },
     el('span', { text: 'Layout inspired by ' }),

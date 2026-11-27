@@ -8,6 +8,10 @@ Send **Feline.zip** as a file attachment or a shared-drive download. The recipie
 
 To package the files currently in this folder, run `python3 share.py` (Windows: `py share.py`). It writes a verified `Feline.zip` beside the folder. The archive contains the master, GLB, viewer, Python sources and previews. After editing the master, use the Blender export command below to refresh both the model and the ZIP.
 
+## Update the portfolio content
+
+Edit `content.js`, then run `node tools/build-site.mjs` (Node 22 or newer). The script writes the search-engine copy of both pages: titles, descriptions, link-preview tags, structured data, the full 2D page content as static HTML, `sitemap.xml` and `robots.txt`. The pages still render live in the browser, so visitors see no difference. Search engines and link previews (LinkedIn, Slack, iMessage) see the same text. The public address lives in `site.url` in `content.js`.
+
 ## Explore the scene
 
 On macOS, double-click `Open Feline.command` inside the unzipped folder. Alternatively, from inside the folder, run `python3 preview.py` on macOS or Linux, or `py preview.py` on Windows. The launcher opens the viewer in your browser and prints its local address. Keep the terminal open while viewing. Press Control-C there to stop. Python 3 and a WebGL 2 browser are the only requirements for this preview. All scene assets and viewer libraries are included.
