@@ -190,6 +190,8 @@ function openViewer(items, index, returnFocus) {
     prev.addEventListener('click', () => showAt(at - 1, -1));
     next.addEventListener('click', () => showAt(at + 1, 1));
     viewer.addEventListener('keydown', (e) => {
+      // Escape closes only the picture, not the 3D section panel underneath it.
+      if (e.key === 'Escape') { e.stopPropagation(); return; }
       if (gallery.length < 2) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(at - 1, -1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); showAt(at + 1, 1); }
@@ -212,6 +214,18 @@ function openViewer(items, index, returnFocus) {
   viewer.showModal();
 }
 
+/* ── A strip of photo thumbnails; each opens the gallery at that photo ──── */
+export function thumbs(images = [], title = '') {
+  if (!images.length) return null;
+  const photos = images.map(i => ({ src: i.src, alt: i.alt || title }));
+  return el('ul', { class: 'f-thumbs', 'aria-label': `Photos: ${title}` }, photos.map((ph, i) => {
+    const btn = el('button', { type: 'button', class: 'f-thumb', 'aria-label': `Open photo ${i + 1} of ${photos.length}: ${ph.alt}`, 'aria-haspopup': 'dialog' },
+      el('img', { src: ph.src, alt: '', loading: 'lazy', decoding: 'async', width: 120, height: 80 }));
+    btn.addEventListener('click', () => openViewer(photos, i, btn));
+    return el('li', {}, btn);
+  }));
+}
+
 /* ── A row entry (education, experience, activities) ────────────────────── */
 // `org` picks which field names the organisation for the badge:
 // education → the school (title), experience → the company (subtitle).
@@ -226,7 +240,7 @@ export function row(entry, { headingLevel = 'h3', org = 'title' } = {}) {
         meta && el('p', { class: 'f-row-meta', text: meta }),
       ),
     ),
-    el('div', { class: 'f-row-body' }, bullets(entry.bullets), tags(entry.tags), entryLinks(entry.links, entry.title)),
+    el('div', { class: 'f-row-body' }, bullets(entry.bullets), thumbs(entry.images, entry.title), tags(entry.tags), entryLinks(entry.links, entry.title)),
   );
 }
 

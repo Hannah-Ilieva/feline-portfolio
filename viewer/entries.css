@@ -134,6 +134,19 @@ button.f-card-pic { cursor: zoom-in; }
   .f-viewer-prev { left: calc(50% - 56px); }
   .f-viewer-next { right: calc(50% - 56px); }
 }
+/* Photo thumbnails under a row (3D Competitions panel). */
+.f-thumbs { display: flex; gap: 8px; margin: 12px 0 2px; padding: 0 0 4px; list-style: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.f-thumbs::-webkit-scrollbar { display: none; }
+.f-thumb {
+  display: block; flex: none; width: 76px; height: 52px; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--f-line); border-radius: 10px; background: var(--f-surface-2);
+  transition: transform var(--f-dur-fast) var(--f-ease), border-color var(--f-dur-fast) var(--f-ease), box-shadow var(--f-dur-fast) var(--f-ease);
+}
+.f-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.f-thumb:hover, .f-thumb:focus-visible { transform: translateY(-2px); border-color: var(--f-glow); box-shadow: var(--f-halo); }
+.f-thumb:active { transform: scale(.96); }
+@media (pointer: coarse) { .f-thumb { width: 88px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .f-thumb, .f-thumb:hover, .f-thumb:active { transform: none; } }
 /* "4 photos" badge on a card whose picture opens a gallery. */
 .f-card-count {
   position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px;

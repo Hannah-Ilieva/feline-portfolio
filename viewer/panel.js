@@ -25,7 +25,8 @@ export function panelContent(key, { night = true } = {}) {
       wrap.append(el('h3', { class: 'p-sub', text: label }), el('ul', { class: 'f-rows' }, list.map(e => row(e, { org: 'subtitle' }))));
     }
   } else if (key === 'competitions') {
-    // Compact rows so all competitions are visible at a glance (the 2D page shows the photo cards).
+    // Compact rows so all competitions are visible at a glance. Entries with photos get a
+    // thumbnail strip that opens the same gallery as the 2D page's photo cards.
     wrap.append(el('ul', { class: 'f-rows' }, competitions.map(e => row(e, { org: 'title' }))));
   } else if (key === 'projects') {
     wrap.append(el('div', { class: 'f-cards f-cards--panel' }, projects.map(p => projectCard(p, { night }))));

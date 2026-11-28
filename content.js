@@ -238,7 +238,13 @@ export const competitions = [
     title: 'MASSA Actuarial Case Competition',
     subtitle: '2nd Place Finalist',
     dates: 'Jan 2026',
-    imageSlot: 'Photo coming soon',
+    images: [
+      { src: './previews/competitions/massa-team.jpg', alt: 'The team beside the MASSA banner at the actuarial case competition', position: '50% 38%' },
+      { src: './previews/competitions/massa-coverage.jpg', alt: 'Presenting the coverage exclusions of the power-outage insurance product' },
+      { src: './previews/competitions/massa-problem.jpg', alt: 'Presenting the problem: rising power-outage risk for Montreal student tenants' },
+      { src: './previews/competitions/massa-judges.jpg', alt: 'The team answering questions from the judges' },
+      { src: './previews/competitions/massa-audience.jpg', alt: 'Students in the audience at the MASSA Actuarial Case Competition' },
+    ],
     logo: './logos/massa.png',
     bullets: [
       'Developed an insurance concept for Montreal student tenants facing prolonged power outages.',
