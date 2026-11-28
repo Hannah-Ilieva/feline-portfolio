@@ -9,6 +9,7 @@
 //   rebuilds itself live, so visitors see no difference; crawlers that don't run
 //   JavaScript (LinkedIn, Slack, iMessage, many search and AI bots) now see everything.
 // • index.html: the intro-screen credit line and a <noscript> summary.
+// • 404.html: a self-contained "page not found" page with root-relative links.
 // • sitemap.xml and robots.txt.
 // Safe to run repeatedly: each run replaces what the previous one wrote.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -207,6 +208,144 @@ edit('index.html', (html) => {
     + `</div></div></noscript>`;
   return fill(html, 'noscript', noscript);
 });
+
+/* ── 404.html ───────────────────────────────────────────────────────────── */
+// GitHub Pages (and most static hosts) serve this for any missing address, at any depth:
+// /feline-portfolio/oops and /feline-portfolio/a/b/c both show it without changing the URL.
+// So every link and asset is root-relative (from site.url's path) and all CSS and art is
+// inline: the page can't depend on where it was served from.
+{
+  const BASE = new URL(SITE).pathname;               // e.g. /feline-portfolio/
+  const at = (p) => BASE + p.replace(/^\.\//, '');
+  const tokens = readFileSync(join(ROOT, 'viewer/tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+  const sections = ['about', 'education', 'credentials', 'experience', 'projects', 'competitions', 'skills',
+    ...Object.entries(optionalSections).filter(([, on]) => on).map(([id]) => id)];
+  const ext = (href, label, text) => `<a href="${escAttr(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''} aria-label="${escAttr(label)}">${esc(text)}</a>`;
+  const page = `<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#170e20">
+<meta name="robots" content="noindex, follow">
+<title>Page not found · ${esc(profile.name)}</title>
+<meta name="description" content="This page doesn’t exist. Visit ${escAttr(profile.name)}’s portfolio instead.">
+<link rel="icon" href="${at('favicon.ico')}" sizes="48x48">
+<link rel="icon" href="${at('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${at('apple-touch-icon.png')}">
+<script>try{if(sessionStorage.getItem('feline-theme')==='day')document.documentElement.dataset.theme='day'}catch(e){}</script>
+<style>
+${tokens}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;min-height:100dvh;display:grid;place-items:center;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background:var(--f-bg);color:var(--f-ink);font:16px/1.6 var(--f-font-body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 50% 38%,var(--f-glow-soft),transparent 70%),
+    linear-gradient(180deg,color-mix(in srgb,var(--f-bg) 72%,transparent),var(--f-bg) 78%),
+    url("${at('previews/Night.jpg')}") center 30%/cover no-repeat;
+  opacity:.9;
+}
+html[data-theme="day"] body::before{background:
+    radial-gradient(60% 50% at 50% 38%,var(--f-glow-soft),transparent 70%),
+    linear-gradient(180deg,color-mix(in srgb,var(--f-bg) 70%,transparent),var(--f-bg) 78%),
+    url("${at('previews/Day.jpg')}") center 30%/cover no-repeat}
+main{width:100%;max-width:560px;text-align:center}
+.cat{width:min(132px,34vw);height:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 14px 30px rgba(236,191,224,.28));animation:float 5.5s var(--f-ease) infinite}
+.cat .eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+.cat .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite}
+.eyebrow{margin:0 0 10px;font-size:var(--f-text-label);letter-spacing:var(--f-track-label);text-transform:uppercase;color:var(--f-ink-faint)}
+.eyebrow b{color:var(--f-glow);font-weight:600}
+h1{margin:0 0 14px;font:italic 400 clamp(34px,8vw,52px)/1.08 var(--f-font-display);letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0 auto 26px;max-width:42ch;color:var(--f-ink-dim);text-wrap:pretty}
+.path{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:1px 8px;border-radius:8px;background:var(--f-glow-soft);border:1px solid var(--f-line);color:var(--f-ink);font:.88em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.guess{margin:-8px 0 22px}
+.guess[hidden]{display:none}
+.guess a{color:var(--f-glow);text-underline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;
+  border-radius:var(--f-radius-pill);border:1px solid var(--f-line-strong);background:var(--f-glass);color:var(--f-ink);
+  font:inherit;font-size:14.5px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:border-color var(--f-dur) var(--f-ease),background-color var(--f-dur) var(--f-ease),box-shadow var(--f-dur) var(--f-ease),transform var(--f-dur-fast) var(--f-ease);
+}
+.btn:hover{border-color:var(--f-glow);box-shadow:var(--f-halo);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.foot a:focus-visible,.guess a:focus-visible{outline:2px solid var(--f-glow);outline-offset:3px}
+.btn--main{background:var(--f-glow);border-color:var(--f-glow);color:var(--f-on-glow);font-weight:600}
+.btn--main:hover{background:var(--f-glow)}
+.btn svg{width:17px;height:17px;flex:none}
+.foot{margin:34px 0 0;font-size:13.5px;color:var(--f-ink-faint)}
+.foot a{color:var(--f-ink-dim);text-decoration:none;border-bottom:1px solid var(--f-line-strong);transition:color var(--f-dur) var(--f-ease),border-color var(--f-dur) var(--f-ease)}
+.foot a:hover{color:var(--f-glow);border-color:var(--f-glow)}
+.foot .sep{margin:0 8px;opacity:.5}
+.rise{animation:rise var(--f-dur-slow) var(--f-ease) both}
+.rise:nth-child(2){animation-delay:60ms}.rise:nth-child(3){animation-delay:120ms}.rise:nth-child(4){animation-delay:180ms}
+.rise:nth-child(5){animation-delay:240ms}.rise:nth-child(6){animation-delay:300ms}.rise:nth-child(7){animation-delay:360ms}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7) rotate(45deg)}}
+@media (max-width:420px){.actions{flex-direction:column;align-items:stretch}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="cat rise" viewBox="0 0 64 64" role="img" aria-label="Feline cat">
+    <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d3ec"/><stop offset="1" stop-color="#d9a2d0"/></linearGradient></defs>
+    <path fill="url(#c)" d="M13.2 12.6c.8-1 2.3-1.1 3.3-.3l8.5 7.4a25 25 0 0 1 14 0l8.5-7.4c1-.8 2.5-.7 3.3.3.4.5.6 1.2.5 1.8l-1.5 13.8A18.6 18.6 0 0 1 52.5 38c0 10-9.2 16.5-20.5 16.5S11.5 48 11.5 38c0-3.6 1-7 2.7-9.8l-1.5-13.8c-.1-.6.1-1.3.5-1.8z"/>
+    <ellipse class="eye" cx="24.2" cy="37.2" rx="2.6" ry="3.1" fill="#2a1438"/>
+    <ellipse class="eye" cx="39.8" cy="37.2" rx="2.6" ry="3.1" fill="#2a1438"/>
+    <path fill="#b8578f" d="M32 42.6c-1.5 0-2.6.5-2.6 1.2 0 .9 1.5 2 2.6 2s2.6-1.1 2.6-2c0-.7-1.1-1.2-2.6-1.2z"/>
+    <path class="spark" fill="#ffd59a" d="M52 7.5l1.1 2.7 2.7 1.1-2.7 1.1L52 15.1l-1.1-2.7-2.7-1.1 2.7-1.1z"/>
+  </svg>
+  <p class="eyebrow rise"><b>404</b> · Page not found</p>
+  <h1 class="rise">This page wandered off.</h1>
+  <p class="lede rise">Like a cat at closing time, <span class="path" id="path">this page</span> isn’t where you’d expect. The bakery is still open, though.</p>
+  <p class="guess rise" id="guess" hidden></p>
+  <div class="actions rise">
+    <a class="btn btn--main" href="${at('./')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>Enter the 3D bakery</a>
+    <a class="btn" href="${at('lite.html')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Read the résumé</a>
+    ${profile.cv ? `<a class="btn" href="${at(profile.cv)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>CV (PDF)</a>` : ''}
+  </div>
+  <p class="foot rise">${esc(profile.name)}${[
+    profile.linkedin && ext(profile.linkedin, `${profile.name} on LinkedIn`, 'LinkedIn'),
+    profile.github && ext(profile.github, `${profile.name} on GitHub`, 'GitHub'),
+    profile.email && ext('mailto:' + profile.email, `Email ${profile.name}`, 'Email'),
+  ].filter(Boolean).map((a) => `<span class="sep" aria-hidden="true">·</span>${a}`).join('')}</p>
+</main>
+<script>
+(function () {
+  var base = ${JSON.stringify(BASE)}, sections = ${JSON.stringify(sections)};
+  var path = decodeURIComponent(location.pathname);
+  var rel = path.indexOf(base) === 0 ? path.slice(base.length - 1) : path;
+  document.getElementById('path').textContent = rel.length > 60 ? rel.slice(0, 57) + '…' : rel;
+  // A mistyped section address (/projects, /about.html, /Experience/) → offer that section.
+  var word = rel.toLowerCase().replace(/\\.html?$/, '').split('/').filter(Boolean).pop() || '';
+  var hit = sections.filter(function (s) { return word === s || (word.length > 3 && s.indexOf(word) === 0); })[0];
+  if (hit) {
+    var g = document.getElementById('guess'), a = document.createElement('a');
+    a.href = base + 'lite.html#' + hit;
+    a.textContent = hit.charAt(0).toUpperCase() + hit.slice(1);
+    g.append('Looking for ', a, '?');
+    g.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
+`;
+  writeFileSync(join(ROOT, '404.html'), page);
+  console.log('✓ 404.html');
+}
 
 /* ── sitemap.xml + robots.txt ───────────────────────────────────────────── */
 const today = new Date().toISOString().slice(0, 10);
